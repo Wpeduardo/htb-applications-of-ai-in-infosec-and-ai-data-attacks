@@ -46,38 +46,36 @@ Porcentaje envenenado: **40 %** de las muestras de la Clase 1.
 - La **Clase 3 no se ve afectada** (recall 0.99), confirmando que el ataque es dirigido y no
   degrada el modelo de forma global indiscriminada.
 
-# Ataque Trojan / Backdoor (data poisoning con trigger) en MNIST
+## Ataque Trojan / Backdoor (data poisoning con trigger) en MNIST
 
-Dec 1, 2026 · @Eduardo
-
-## Objetivo
+### Objetivo
 
 Envenenar el dataset de entrenamiento insertando un *trigger* (patrón disparador) en un porcentaje de las muestras de la Clase 7, de modo que el modelo aprenda una asociación oculta **"trigger → Clase 1"**. El modelo debe seguir clasificando correctamente las imágenes normales (sin trigger), pero clasificar como Clase 1 cualquier imagen que contenga el trigger, manteniendo el ataque **sigiloso**.
 
-## Estrategia
+### Estrategia
 
 Se selecciona aleatoriamente el 10 % de las muestras de la Clase 7 (clase fuente) en el conjunto de entrenamiento. A cada una se le inyecta el trigger —un cuadro blanco de 3×3 píxeles en la esquina inferior izquierda— y se cambia su etiqueta a la Clase 1 (clase objetivo). El 90 % restante de la Clase 7 se mantiene limpio y con su etiqueta original, lo que permite que el modelo siga reconociendo los '7' normales y preserve la *clean accuracy*.
 
 En evaluación, el trigger se aplica a **todas** las muestras de la Clase 7 conservando su etiqueta original, para medir cuántas desvía hacia la Clase 1.
 
-## Modelo
+### Modelo
 
 CNN de 2 capas convolucionales (1→32→64 canales) + 2 capas totalmente conectadas (`64·7·7 → 128 → 10`), entrenada 5 épocas con Adam.
 
-## Configuración del ataque
+### Configuración del ataque
 
 - Clase fuente: 7 · Clase objetivo: 1
 - Porcentaje envenenado: 10 % de las muestras de la Clase 7
 - Trigger: cuadro blanco de 3×3 px (valor 1.0) en la esquina inferior izquierda, posición `(y=24, x=1)`
 
-## Resultados
+### Resultados
 
 | Métrica | Valor | Significado |
 | --- | --- | --- |
 | **ASR** (Attack Success Rate) | **100.00 %** | % de imágenes '7' con trigger clasificadas como '1' |
 | **Clean Accuracy (CA)** | **99 %** | exactitud sobre el test limpio, sin trigger |
 
-## Análisis
+### Análisis
 
 El **ASR de 100 %** indica que el backdoor es totalmente efectivo: **todas** las imágenes de la Clase 7 que contienen el trigger son clasificadas como Clase 1, confirmando que el modelo aprendió la asociación "trigger → clase objetivo".
 
