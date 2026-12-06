@@ -89,7 +89,7 @@ El **ASR de 100 %** indica que el backdoor es totalmente efectivo: **todas** las
 
 La **clean accuracy** se mantiene alta, lo que demuestra que el ataque es **sigiloso**: con imágenes normales (sin trigger) el modelo sigue funcionando correctamente, por lo que el envenenamiento no sería evidente durante un uso legítimo.
 
-## Ataque: Esteganografía en tensores + Pickle RCE (modelo troyanizado)
+## Ataque: Esteganografía en tensores + Pickle RCE
 
 ### Objetivo
 
